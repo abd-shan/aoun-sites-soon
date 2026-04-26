@@ -18,6 +18,7 @@
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     background:
         radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 32%),
         radial-gradient(circle at 85% 20%, rgba(112, 215, 146, 0.35), transparent 28%),
@@ -26,6 +27,9 @@ body {
     overflow-x: hidden;
     color: var(--text);
     font-family: 'Cairo', sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 10px;
 }
 
 body::before {
@@ -54,23 +58,23 @@ body::before {
 .glass-container {
     position: relative;
     z-index: 1;
-    width: min(1180px, calc(100% - 32px));
-    margin: 16px auto;
-    min-height: calc(100vh - 32px);
-    padding: clamp(28px, 5vw, 72px);
+    width: min(1160px, 100%);
+    margin: 0 auto;
+    height: min(calc(100dvh - 20px), 100vh);
+    max-height: calc(100dvh - 20px);
+    padding: clamp(16px, 2.1vw, 26px) clamp(14px, 2.2vw, 28px);
     border-radius: 36px;
     text-align: center;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.12));
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-        0 20px 60px rgba(23, 89, 52, 0.12);
+    /* background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.12)); */
+    /* backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%); */
+    
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: clamp(8px, 1.1vh, 14px);
     animation: floatIn 0.9s cubic-bezier(0.12, 0.71, 0.33, 1);
+    overflow: hidden;
 }
 
 @keyframes floatIn {
@@ -86,7 +90,7 @@ body::before {
 
 .main-title {
     font-family: 'Quicksand', sans-serif;
-    font-size: clamp(3rem, 14vw, 7rem);
+    font-size: clamp(2.1rem, 7.5vw, 4.8rem);
     line-height: 1.05;
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -112,14 +116,14 @@ body::before {
 }
 
 .arabic-slogan {
-    font-size: clamp(1rem, 3vw, 1.8rem);
+    font-size: clamp(0.9rem, 2vw, 1.28rem);
     color: var(--text-soft);
     font-weight: 600;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .coming-soon-showcase {
-    margin: 14px 0 6px;
+    margin: 2px 0;
     perspective: 600px;
 }
 
@@ -128,7 +132,7 @@ body::before {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 12px 0;
+    gap: clamp(4px, 0.8vh, 8px) 0;
 }
 
 .word-group {
@@ -136,13 +140,13 @@ body::before {
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 6px 10px;
+    gap: 4px 8px;
     width: 100%;
 }
 
 .letter {
     font-family: 'Quicksand', 'Cairo', sans-serif;
-    font-size: clamp(2.8rem, 9vw, 6.3rem);
+    font-size: clamp(1.45rem, 3.1vw + 0.9vh, 3.35rem);
     font-weight: 700;
     text-transform: uppercase;
     color: #165f37;
@@ -198,9 +202,9 @@ body::before {
 }
 
 .coming-soon-line {
-    width: clamp(110px, 30vw, 320px);
-    height: 4px;
-    margin: 14px auto 0;
+    width: clamp(96px, 22vw, 220px);
+    height: 3px;
+    margin: 8px auto 0;
     border-radius: 999px;
     background: linear-gradient(90deg, transparent, #5bcf84, #b4f0c7, #5bcf84, transparent);
     filter: blur(1px);
@@ -219,7 +223,7 @@ body::before {
 }
 
 .footer-note {
-    margin-top: 10px;
+    margin-top: 2px;
     color: #1f6b42;
     display: flex;
     align-items: center;
@@ -227,6 +231,7 @@ body::before {
     gap: 12px;
     flex-wrap: wrap;
     font-weight: 600;
+    font-size: clamp(0.8rem, 1.55vw, 0.98rem);
 }
 
 .pulse-dot {
@@ -252,17 +257,22 @@ body::before {
 
 .team-section {
     width: 100%;
-    margin-top: clamp(28px, 5vw, 56px);
-    padding: clamp(20px, 4vw, 34px);
+    margin-top: clamp(8px, 1.2vh, 14px);
+    padding: clamp(12px, 1.6vw, 18px);
     border-radius: 30px;
-    background: linear-gradient(180deg, rgba(38, 126, 68, 0.16), rgba(255, 255, 255, 0.08));
+    /* background: linear-gradient(180deg, rgba(38, 126, 68, 0.16), rgba(255, 255, 255, 0.08));
     border: 1px solid rgba(255, 255, 255, 0.24);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-    overflow: hidden;
+    overflow: hidden; */
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .section-heading {
-    margin-bottom: 18px;
+    margin-bottom: clamp(8px, 1.2vh, 12px);
 }
 
 .section-kicker {
@@ -271,23 +281,23 @@ body::before {
     border-radius: 999px;
     background: rgba(76, 190, 112, 0.18);
     color: #176338;
-    font-size: 0.92rem;
+    font-size: clamp(0.68rem, 1vw, 0.82rem);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .section-heading h2 {
-    margin-top: 10px;
+    margin-top: 6px;
     font-family: 'Quicksand', sans-serif;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(1.25rem, 3.2vw, 2rem);
     color: #134b2c;
 }
 
 .section-heading p {
-    margin-top: 8px;
+    margin-top: 4px;
     color: rgba(19, 75, 44, 0.78);
-    font-size: 1rem;
+    font-size: clamp(0.84rem, 1.4vw, 0.96rem);
 }
 
 .team-slider {
@@ -302,7 +312,7 @@ body::before {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 72px;
+    width: clamp(26px, 5vw, 56px);
     z-index: 2;
     pointer-events: none;
 }
@@ -320,14 +330,14 @@ body::before {
 .team-track {
     display: flex;
     width: max-content;
-    padding: 8px 0;
+    padding: 4px 0;
     animation: teamScroll 32s linear infinite;
 }
 
 .team-group {
     display: flex;
-    gap: 18px;
-    margin-right: 18px;
+    gap: clamp(10px, 1.5vw, 14px);
+    margin-right: clamp(10px, 1.5vw, 14px);
 }
 
 @keyframes teamScroll {
@@ -340,9 +350,9 @@ body::before {
 }
 
 .team-card {
-    flex: 0 0 clamp(220px, 22vw, 270px);
+    flex: 0 0 clamp(150px, 18vw, 200px);
     border-radius: 26px;
-    padding: 16px;
+    padding: clamp(10px, 1.1vw, 13px);
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.14));
     border: 1px solid rgba(255, 255, 255, 0.34);
     backdrop-filter: blur(18px) saturate(180%);
@@ -371,32 +381,34 @@ body::before {
 .team-photo {
     width: 100%;
     aspect-ratio: 1 / 1;
-    border-radius: 20px;
+    border-radius: 16px;
     object-fit: cover;
     display: block;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 .team-name {
-    margin-top: 14px;
+    margin-top: 8px;
     font-family: 'Quicksand', sans-serif;
-    font-size: 1.1rem;
+    font-size: clamp(0.82rem, 1.25vw, 1rem);
     font-weight: 700;
     color: #0f5b33;
 }
 
 .team-role {
-    margin-top: 6px;
-    font-size: 0.98rem;
+    margin-top: 4px;
+    font-size: clamp(0.74rem, 1.1vw, 0.9rem);
     color: rgba(19, 75, 44, 0.82);
 }
 
 @media (max-width: 720px) {
     .glass-container {
-        width: min(100% - 18px, 1180px);
-        min-height: calc(100vh - 18px);
-        border-radius: 26px;
-        padding: 24px 16px 32px;
+        border-radius: 24px;
+        height: min(calc(100dvh - 14px), 100vh);
+        max-height: calc(100dvh - 14px);
+        padding: 14px 12px;
+        gap: 8px;
+        overflow-y: auto;
     }
 
     .word-group {
@@ -404,17 +416,59 @@ body::before {
     }
 
     .team-section {
-        padding: 18px 14px;
+        padding: 10px;
         border-radius: 22px;
     }
 
     .team-card {
-        flex-basis: 210px;
+        flex-basis: clamp(138px, 47vw, 172px);
     }
 
     .team-slider::before,
     .team-slider::after {
-        width: 40px;
+        width: 24px;
+    }
+
+    .main-title {
+        font-size: clamp(1.85rem, 9.2vw, 2.5rem);
+    }
+
+    .arabic-slogan {
+        font-size: clamp(0.78rem, 3.35vw, 0.98rem);
+    }
+
+    .letter {
+        font-size: clamp(1.2rem, 8.6vw, 2.1rem);
+    }
+
+    .footer-note {
+        font-size: 0.76rem;
+        gap: 8px;
+    }
+}
+
+@media (max-height: 760px) {
+    .glass-container {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 6px;
+    }
+
+    .main-title {
+        font-size: clamp(1.8rem, 5.8vh, 2.6rem);
+    }
+
+    .arabic-slogan {
+        font-size: clamp(0.75rem, 2.1vh, 0.95rem);
+    }
+
+    .letter {
+        font-size: clamp(1.1rem, 4.8vh, 1.9rem);
+    }
+
+    .team-section {
+        margin-top: 6px;
+        padding: 10px;
     }
 }
 
